@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
-import { Bricolage_Grotesque, Caveat, Inter } from "next/font/google";
+import { Bricolage_Grotesque, Inter } from "next/font/google";
+import localFont from "next/font/local";
 import Script from "next/script";
 import "./globals.css";
 
@@ -17,10 +18,12 @@ const bricolage = Bricolage_Grotesque({
   subsets: ["latin"],
 });
 
-const caveat = Caveat({
+// Self-hosted: fetching Caveat from Google Fonts at build time broke a Vercel build.
+const caveat = localFont({
+  src: "./fonts/caveat-latin.woff2",
   variable: "--font-caveat",
-  subsets: ["latin"],
-  weight: ["600", "700"],
+  weight: "600 700",
+  display: "swap",
 });
 
 export const metadata: Metadata = getDefaultMetadata();
