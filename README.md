@@ -32,7 +32,8 @@ Open [http://localhost:3000](http://localhost:3000). Set the production domain w
 src/
   app/
     page.tsx              Home page, composes the sections below
-    privacy/page.tsx      Privacy policy (iCloud, voice, no analytics)
+    privacy/page.tsx      Privacy policy for iPhone (iCloud, voice, no analytics)
+    privacy/android/      Privacy policy for Android (on-device data, speech, Google Code Scanner)
     llms.txt/ llms-full.txt/  Plain-text briefs for AI assistants, built from site config
     opengraph-image.tsx   1200x630 share image (twitter-image re-exports it)
     sitemap.ts robots.ts manifest.ts icon.png apple-icon.png favicon.ico
