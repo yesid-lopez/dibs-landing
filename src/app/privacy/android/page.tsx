@@ -13,7 +13,6 @@ export const metadata: Metadata = getPageMetadata({
 });
 
 const ML_KIT_DATA = "https://developers.google.com/ml-kit/android-data-disclosure";
-const GOOGLE_PRIVACY = "https://policies.google.com/privacy";
 const ANDROID_BACKUP = "https://support.google.com/android/answer/2819582";
 
 /**
@@ -101,21 +100,17 @@ export default function AndroidPrivacyPolicy() {
       <Section title="4. Microphone and speech recognition">
         <p className="mb-3 leading-relaxed text-ink-800">
           Voice is optional. {site.name} asks for microphone permission the
-          first time you tap the microphone, and only listens while the voice
-          screen is open.
+          first time you use voice, and only listens while the voice screen is
+          open.
         </p>
         <List
           items={[
-            <>
-              Your speech is turned into text by your phone&apos;s speech
-              recognition service, usually provided by Google. Android notes
-              that this service may send audio to its provider&apos;s servers.
-              Its provider&apos;s privacy policy, for Google the{" "}
-              <TextLink href={GOOGLE_PRIVACY}>Google Privacy Policy</TextLink>,
-              applies to that processing.
-            </>,
-            "To recognise your household's words better, on Android 13 and later Dibs also gives that service a short list of hints: member names, recent task titles, categories and rewards.",
-            `${site.name} receives only the text. It turns the text into a task on your phone, does not save audio, and does not send audio or text to ${site.company}.`,
+            "Your speech is turned into text on your phone, by Android's on-device speech recognition. Dibs never uses an online speech recognition service.",
+            "Before listening, Dibs checks on your phone that the app doing the recognition (on Pixel phones, Android System Intelligence) does not have Android's internet permission. Android doesn't let an app without that permission connect to the internet.",
+            "If your phone has Android 11 or earlier, has no on-device speech recognition, or that check fails, voice is turned off and you add tasks by typing. Dibs never falls back to another recognizer.",
+            "To recognise your household's words better, Dibs gives the on-device recognizer a short list of hints: member names, recent task titles, categories and rewards. They stay on your phone.",
+            "The first time you use a language, your phone may need to download it for on-device recognition. That downloads the language, not what you say.",
+            `${site.name} receives only the text. It turns the text into a task on your phone, does not save audio, and does not send audio or text to ${site.company} or anyone else.`,
             "You can turn the microphone off at any time in Android settings. The rest of the app keeps working.",
           ]}
         />
