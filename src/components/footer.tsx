@@ -8,6 +8,7 @@ const APPLE_EULA = "https://www.apple.com/legal/internet-services/itunes/dev/std
 
 const legalLinks = [
   { href: "/privacy", label: "Privacy Policy", external: false },
+  { href: "/privacy/android", label: "Privacy Policy (Android)", external: false },
   { href: APPLE_EULA, label: "Terms of Use (EULA)", external: true },
 ];
 
