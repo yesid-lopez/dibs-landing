@@ -23,7 +23,7 @@ ${site.name} is for anyone looking for a chore app for couples, a roommate chore
 
 - [Home](${absoluteUrl("/")}): Product landing page for the ${site.name} iPhone app
 - [Privacy Policy](${absoluteUrl("/privacy")}): No account, no analytics; household data stays in the user's iCloud
-- [Android Privacy Policy](${absoluteUrl("/privacy/android")}): No account, no analytics; household data stays on the phone
+- [Android Privacy Policy](${absoluteUrl("/privacy/android")}): No account, no ads; household data stays on the phone
 - [Full product brief](${absoluteUrl("/llms-full.txt")}): Longer factual summary for AI agents
 
 ## Get the app

@@ -8,12 +8,11 @@ import { site } from "@/lib/site";
 export const metadata: Metadata = getPageMetadata({
   title: "Privacy Policy (Android)",
   description:
-    "Privacy policy for Dibs on Android. No account, no ads, no analytics. Your household's tasks stay on your phone.",
+    "Privacy policy for Dibs on Android. No account and no ads. Your household's tasks stay on your phone.",
   path: "/privacy/android",
 });
 
 const ML_KIT_DATA = "https://developers.google.com/ml-kit/android-data-disclosure";
-const GOOGLE_PRIVACY = "https://policies.google.com/privacy";
 const ANDROID_BACKUP = "https://support.google.com/android/answer/2819582";
 
 /**
@@ -27,17 +26,18 @@ export default function AndroidPrivacyPolicy() {
         Privacy Policy for {site.name} on Android
       </h1>
       <p className="mb-10 text-sm text-ink-500">
-        Last updated: December 15, 2026
+        Last updated: December 23, 2026
       </p>
 
       <p className="mb-10 leading-relaxed text-ink-800">
         <strong>{site.name}</strong> helps the people you live with share
         household tasks. This policy covers the Android app (package{" "}
-        <code>com.lulo.dibs</code>). The short version: there is no account,
-        no ads and no analytics in {site.name}, and your household&apos;s data
-        is kept on your phone. {site.company} does not run servers for{" "}
-        {site.name} and does not receive your household&apos;s data. Using an
-        iPhone? Read the{" "}
+        <code>com.lulo.dibs</code>). The short version: there is no account and
+        there are no ads in {site.name}, and your household&apos;s data is kept
+        on your phone. {site.company} does not run servers for {site.name} and
+        does not receive your household&apos;s data. If you use the QR code
+        scanner, which is made by Google, it sends Google technical data about
+        the scanner and your phone (section 5). Using an iPhone? Read the{" "}
         <Link
           href="/privacy"
           className="text-tomato-700 underline underline-offset-2 hover:text-ink"
@@ -93,7 +93,7 @@ export default function AndroidPrivacyPolicy() {
               manage this in your phone&apos;s{" "}
               <TextLink href={ANDROID_BACKUP}>backup settings</TextLink>.
             </>,
-            `No data is sold, and there are no advertising, analytics or tracking tools in ${site.name}.`,
+            `No data is sold, and there are no advertising or tracking tools in ${site.name}. ${site.company} does not collect analytics. The only diagnostics and usage data is what Google's QR code scanner sends to Google (section 5).`,
           ]}
         />
       </Section>
@@ -101,21 +101,17 @@ export default function AndroidPrivacyPolicy() {
       <Section title="4. Microphone and speech recognition">
         <p className="mb-3 leading-relaxed text-ink-800">
           Voice is optional. {site.name} asks for microphone permission the
-          first time you tap the microphone, and only listens while the voice
-          screen is open.
+          first time you use voice, and only listens while the voice screen is
+          open.
         </p>
         <List
           items={[
-            <>
-              Your speech is turned into text by your phone&apos;s speech
-              recognition service, usually provided by Google. Android notes
-              that this service may send audio to its provider&apos;s servers.
-              Its provider&apos;s privacy policy, for Google the{" "}
-              <TextLink href={GOOGLE_PRIVACY}>Google Privacy Policy</TextLink>,
-              applies to that processing.
-            </>,
-            "To recognise your household's words better, on Android 13 and later Dibs also gives that service a short list of hints: member names, recent task titles, categories and rewards.",
-            `${site.name} receives only the text. It turns the text into a task on your phone, does not save audio, and does not send audio or text to ${site.company}.`,
+            "Your speech is turned into text on your phone, by Android's on-device speech recognition. Dibs never uses an online speech recognition service.",
+            "Before listening, Dibs checks on your phone that the app doing the recognition (on Pixel phones, Android System Intelligence) does not have Android's internet permission. Android doesn't let an app without that permission connect to the internet.",
+            "If your phone has Android 11 or earlier, has no on-device speech recognition, or that check fails, voice is turned off and you add tasks by typing. Dibs never falls back to another recognizer.",
+            "To recognise your household's words better, Dibs gives the on-device recognizer a short list of hints: member names, task titles, categories and rewards. They stay on your phone.",
+            "The first time you use a language, your phone may need to download it for on-device recognition. That downloads the language, not what you say.",
+            `${site.name} receives only the text. It turns the text into a task on your phone, does not save audio, and does not send audio or text to ${site.company} or anyone else.`,
             "You can turn the microphone off at any time in Android settings. The rest of the app keeps working.",
           ]}
         />
@@ -132,13 +128,17 @@ export default function AndroidPrivacyPolicy() {
             "Google says the image is processed on the phone and that Google does not store the image or the result.",
             `${site.name} receives only the text of the code, and uses it only if it is a ${site.name} invite link.`,
             <>
-              Like other ML Kit features, Google Play services sends Google
-              technical data to diagnose and improve the scanner: for example
-              device model, Android version, the app&apos;s name and version,
-              per-installation identifiers, performance and error data. Google
-              describes this data in its{" "}
+              The scanner uses Google&apos;s ML Kit. When you use it, the ML Kit
+              code inside {site.name} and Google Play services send Google
+              technical data: for example device model, Android version,
+              language, country and mobile network codes, the app&apos;s name
+              and version, device or per-installation identifiers, performance
+              data, scanner events and error codes. It does not include your
+              household&apos;s data. Google describes this data in its{" "}
               <TextLink href={ML_KIT_DATA}>ML Kit data disclosure</TextLink>.
             </>,
+            "Google uses this data for diagnostics and usage analytics. Google says it is encrypted in transit and that ML Kit does not transfer it to third parties.",
+            `${site.company} does not receive this data. If you don't want it to be sent when you join a household, type the invite code or paste the invite link instead of scanning.`,
             "Google Play services may download the scanner when the app is installed.",
           ]}
         />
@@ -161,6 +161,7 @@ export default function AndroidPrivacyPolicy() {
             "Delete household (or Leave household) in Settings removes the household and its tasks from your phone.",
             "Clearing the app's storage in Android settings, or uninstalling the app, removes everything, settings included.",
             "A copy in your Google account backup is managed by Google and can be removed in your Google account's backup settings.",
+            "The identifier that the QR code scanner creates for this installation is deleted from your phone when you clear the app's storage or uninstall the app. Technical data already sent to Google is kept by Google under its own policies; we cannot access or delete it.",
             `Because ${site.company} does not receive your household's data, we have no copy to delete. Write to us if you need help.`,
           ]}
         />
